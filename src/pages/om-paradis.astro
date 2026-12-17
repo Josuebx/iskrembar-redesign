@@ -11,7 +11,7 @@ import '../styles/pages.css';
         <p class="lede rv rv-d2">Hos oss handler det om mer enn iskrem. Det handler om gode råvarer, ekte håndverk og små øyeblikk som bringer folk sammen.</p>
       </div>
       <div class="phero__media rv">
-        <div class="arch-full"><img src="/img/founders.webp" alt="Grunnleggerne Alfonso og Haron" fetchpriority="high" /></div>
+        <div class="arch-full founders-frame"><img src="/img/founders.webp" alt="Grunnleggerne Alfonso og Haron" fetchpriority="high" /></div>
         <span class="phero__badge">Alfonso<br />&amp;<br />Haron</span>
       </div>
     </div>
@@ -64,6 +64,10 @@ import '../styles/pages.css';
 </Layout>
 
 <style>
+  /* give the founders headroom under the arch: photo sits lower, its top edge dissolves into the wall colour */
+  .founders-frame { background: linear-gradient(180deg, #a1b0bd 0%, #9cacb9 60%, #96a8b4 100%); }
+  .phero__media .founders-frame img { position: absolute; left: 0; bottom: 0; width: 100%; height: 84%; object-fit: cover; object-position: center top;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 10%); mask-image: linear-gradient(180deg, transparent 0, #000 10%); }
   .story { display: grid; gap: 34px; }
   .story__cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: start; }
   .story__cols p { margin: 0; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.65; }

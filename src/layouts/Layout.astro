@@ -190,8 +190,6 @@ const year = new Date().getFullYear();
     addEventListener('scroll', () => {
       const y = scrollY;
       hdr.classList.toggle('is-solid', forceSolid || y > innerHeight * 0.75);
-      hdr.classList.toggle('is-hidden', y > 300 && y > lastY + 4);
-      if (y < lastY - 4) hdr.classList.remove('is-hidden');
       lastY = y;
     }, { passive: true });
 
