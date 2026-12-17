@@ -50,6 +50,8 @@ const year = new Date().getFullYear();
         <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 2l14 14M16 2L2 16"/></svg>
       </button>
     <div class="book__page book__page--l">
+      <div class="book__glow" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="book__glass" aria-hidden="true"></div>
       <a href="/" class="book__brand logo" aria-label="Paradis Gelateria"></a>
       <ul class="book__nav">
         {nav.map((n) => (
