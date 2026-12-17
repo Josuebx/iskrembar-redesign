@@ -1,0 +1,81 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+---
+<Layout solid title="Om Paradis — Paradis Gelateria" description="Paradis Gelateria startet på Tjuvholmen i 2012. I dag har vi 10 lokasjoner i Oslo, med ekte italiensk gelato laget fersk hver dag.">
+  <section class="phero phero--cream">
+    <div class="wrap phero__grid">
+      <div class="phero__copy">
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Om Paradis · La nostra storia</span>
+        <h1 class="display rv rv-d1">Autentisk italiensk gelato, laget fersk <em>hver dag</em> i Oslo</h1>
+        <p class="lede rv rv-d2">Hos oss handler det om mer enn iskrem. Det handler om gode råvarer, ekte håndverk og små øyeblikk som bringer folk sammen.</p>
+      </div>
+      <div class="phero__media rv">
+        <div class="arch-full"><img src="/img/founders.webp" alt="Grunnleggerne Alfonso og Haron" fetchpriority="high" /></div>
+        <span class="phero__badge">Alfonso<br />&amp;<br />Haron</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--latte">
+    <div class="wrap story">
+      <span class="eyebrow rv" style="color:var(--teal-deep)">C'era una volta</span>
+      <div class="story__cols">
+        <p class="story__drop rv">Paradis Gelateria startet med en kjærlighet til Italia og ekte gelato. Da Alfonso kom til Oslo med røtter i det italienske kjøkkenet, møtte han Haron på den klassiske issjappa La Dolce Vita. Det som startet som et vennskap, ble til en felles drøm om å skape noe eget.</p>
+        <p class="rv rv-d1">For oss er Paradis mer enn en gelateria. Det er et sted du kan ta en pause, møtes og nyte noe godt. En møteplass for alle som setter pris på det enkle og det ekte.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--ink on-dark">
+    <div class="wrap">
+      <div class="sec__head">
+        <div><span class="eyebrow" style="color:var(--teal)">Dal 2012</span><h2 class="display d-l">Fra én disk til <em>hele Oslo</em></h2></div>
+      </div>
+      <ol class="tl">
+        <li class="rv"><b class="display">2012</b><h3>Tjuvholmen</h3><p>Den første butikken åpner på Tjuvholmen, med tre ansatte.</p></li>
+        <li class="rv rv-d1"><b class="display">10</b><h3>Lokasjoner</h3><p>I dag har Paradis vokst til 10 lokasjoner i Oslo.</p></li>
+        <li class="rv rv-d2"><b class="display">150+</b><h3>Sommerhjelpere</h3><p>Hver sesong er de med på å bringe ekte italiensk gelato til Oslos gater.</p></li>
+      </ol>
+      <div class="tl__img round rv-img"><img src="/img/store.webp" alt="Paradis Gelateria-butikk med turkis disk" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="sec sec--crema">
+    <div class="wrap split">
+      <div class="split__copy">
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Ingredienti</span>
+        <h2 class="display d-m rv rv-d1">Råvarer fra Norge og <em>Italia</em></h2>
+        <p class="rv rv-d2">Vi jobber med nøye utvalgte råvarer fra Norge og Italia, og utvikler oppskrifter med fokus på smak, kvalitet og balanse.</p>
+        <p class="rv rv-d2">Vi ønsker at flest mulig skal kunne nyte gelatoen vår, derfor tilbyr vi veganske og laktosefrie sorbeter, og flere av kakene våre er glutenfrie.</p>
+        <a class="btn btn--dark rv rv-d3" href="/gelato">Se smakene <span class="arr">→</span></a>
+      </div>
+      <div class="split__img arch-full rv-img"><img src="/img/pistacchio.webp" alt="Pistasjgelato med knuste pistasjnøtter" loading="lazy" /></div>
+    </div>
+  </section>
+
+  <section class="sec sec--teal">
+    <div class="wrap band">
+      <span class="caps">Il nostro motto</span>
+      <blockquote class="display d-l" style="margin:0;max-width:20ch">«Du kan ta isen ut av Italia, men du kan ikke ta <em>Italia ut av isen!</em>»</blockquote>
+      <span class="caps">— Alfonso &amp; Haron</span>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .story { display: grid; gap: 34px; }
+  .story__cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: start; }
+  .story__cols p { margin: 0; font-size: clamp(18px, 1.45vw, 21px); line-height: 1.65; }
+  .story__drop::first-letter { float: left; font: 300 6.2em/.8 var(--f-display); margin: .06em .12em 0 0; color: var(--teal-deep); }
+  @media (max-width: 860px) { .story__cols { grid-template-columns: 1fr; } }
+  .tl { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(20px, 3vw, 44px); }
+  .tl li { border-top: 1px solid rgba(247,242,233,.3); padding-top: 26px; display: grid; gap: 10px; }
+  .tl b { font-size: clamp(56px, 6vw, 96px); color: var(--teal); }
+  .tl h3 { margin: 0; font: 600 12px/1 var(--f-display); letter-spacing: .26em; text-transform: uppercase; }
+  .tl p { margin: 0; opacity: .78; max-width: 32ch; }
+  .tl__img { margin-top: clamp(60px, 7vw, 100px); aspect-ratio: 21 / 9; }
+  .tl__img img { width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 860px) { .tl { grid-template-columns: 1fr; } .tl__img { aspect-ratio: 4 / 3; } }
+  .sec--teal .band blockquote em { font-style: italic; }
+</style>

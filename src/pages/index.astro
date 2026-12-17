@@ -1,0 +1,280 @@
+---
+import Layout from '../layouts/Layout.astro';
+import FlavourRail from '../components/FlavourRail.astro';
+import { links, locations } from '../data/site.js';
+---
+<Layout>
+  <!-- HERO -->
+  <section class="hero on-dark">
+    <div class="hero__media"><img data-px=".12" src="/img/hero-cones.webp" alt="Kunde holder tre kuler gelato i kjeks foran Paradis Gelateria" fetchpriority="high" /></div>
+    <div class="hero__shade"></div>
+    <div class="wrap hero__inner">
+      <div class="hero__copy">
+        <span class="eyebrow rv">Gelateria · Oslo · Siden 2012</span>
+        <h1 class="display d-l rv rv-d1">Ekte gelato, <em>laget som det skal</em></h1>
+        <p class="lede rv rv-d2">Naturlige råvarer, italiensk håndverk og sesongens smaker.</p>
+        <div class="hero__cta rv rv-d3">
+          <a class="btn" href={links.shop}>Bestill nå <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="#finn-oss">Finn din butikk</a>
+        </div>
+      </div>
+    </div>
+    <div class="hero__word" aria-hidden="true"><span>Paradis</span></div>
+  </section>
+
+  <!-- PHILOSOPHY -->
+  <section class="phil">
+    <div class="wrap phil__grid">
+      <div class="phil__copy">
+        <span class="eyebrow rv" style="color:var(--teal-deep)">La filosofia</span>
+        <h2 class="display d-m rv rv-d1">Det handler om mer enn <em>iskrem</em></h2>
+        <p class="rv rv-d2">Hos Paradis lager vi gelato fersk hver dag, med råvarer vi er stolte av og smaker du kommer tilbake for.</p>
+        <p class="rv rv-d2">Vi jobber med nøye utvalgte råvarer fra Norge og Italia, og utvikler oppskrifter med fokus på smak, kvalitet og balanse.</p>
+        <a class="btn btn--dark rv rv-d3" href="/om-paradis">Mer om Paradis <span class="arr">→</span></a>
+      </div>
+      <div class="phil__visual">
+        <div class="phil__ring" aria-hidden="true"></div>
+        <img class="rv" src="/img/prod-coppa.webp" alt="Coppa med gelato og bærsaus i sølvskål" loading="lazy" />
+        <span class="phil__tag caps">Fatto a mano<br />ogni giorno</span>
+      </div>
+    </div>
+  </section>
+
+  <FlavourRail />
+
+  <!-- UTVALG — arch cards on teal under a cream dome -->
+  <section class="utv">
+    <div class="utv__dome">
+      <div class="utv__dome-inner">
+        <span class="caps rv">La nostra selezione</span>
+        <h2 class="display d-l rv rv-d1">Vårt utvalg</h2>
+        <p class="rv rv-d2">Fersk gelato og kaker til deg, dine gjester og dine beste øyeblikk.</p>
+      </div>
+    </div>
+    <div class="wrap utv__cards">
+      {[
+        { t: 'Gelato', s: 'Sytten smaker, laget fersk hver dag', img: '/img/sicilia.webp', href: '/gelato' },
+        { t: 'Kaker', s: 'Til bursdag, feiring og eventer', img: '/img/cake-tiramisu.webp', href: '/kaker' },
+        { t: 'Catering', s: 'Isbar og levering i hele Oslo', img: '/img/cart-portrait.webp', href: '/events' },
+      ].map((c, i) => (
+        <a class={`utv__card rv rv-d${i + 1}`} href={c.href}>
+          <div class="utv__img arch"><img src={c.img} alt="" /></div>
+          <div class="utv__label">
+            <span class="display">{c.t}</span>
+            <small>{c.s}</small>
+            <span class="utv__go caps">Se mer →</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section class="nums">
+    <div class="wrap nums__grid">
+      <div class="rv"><b class="display">2012</b><span>Første butikk åpnet på Tjuvholmen</span></div>
+      <div class="rv rv-d1"><b class="display">5 mill+</b><span>Kuler servert — vi kan gelato</span></div>
+      <div class="rv rv-d2"><b class="display">10</b><span>Lokasjoner i Oslo</span></div>
+      <div class="rv rv-d3"><b class="display">150+</b><span>Sommerhjelpere hver sesong</span></div>
+    </div>
+  </section>
+
+  <!-- EVENTS — vintage label over photo, dark ground -->
+  <section class="evt on-dark">
+    <div class="evt__photo"><img data-px=".1" src="/img/cart.webp" alt="Paradis gelatovogn servert av ansatt ved et arrangement" loading="lazy" /></div>
+    <div class="wrap evt__card-wrap">
+      <div class="label-wrap rv">
+        <div class="label-card">
+          <div class="label-card__inner">
+            <span class="caps" style="color:var(--teal-deep)">Til ditt event</span>
+            <h2 class="evt__title">Gjør arrangementet<br />litt søtere</h2>
+            <p class="evt__sub caps">Bryllup · Firmafest · Private feiringer</p>
+            <hr />
+            <p>Fra små feiringer til store øyeblikk tar vi med en liten bit av Paradis til arrangementet ditt.</p>
+            <ul class="evt__opts">
+              <li><a href={links.isbarRequest}><span>Lei vår isbar</span><small>Fra 100 gjester</small></a></li>
+              <li><a href="/events"><span>Levering til kontor og møter</span><small>Gelato og kaker</small></a></li>
+              <li><a href={links.gavekort}><span>Gavekort</span><small>Valgfri sum</small></a></li>
+            </ul>
+            <a class="btn btn--dark" href="/events">Planlegg arrangement <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="wrap evt__more">
+      <h3 class="display d-l rv">Over 5 millioner kuler.<br /><em>Vi kan gelato.</em></h3>
+      <ul class="evt__lines">
+        <li class="rv"><span>Oslos eldste gelateria</span><span class="caps">Siden 2012</span></li>
+        <li class="rv"><span>Erfaring fra bryllup, firmafester og feiringer</span><span class="caps">14 år</span></li>
+        <li class="rv"><span>Fra små kontorer til over 1 500 gjester</span><span class="caps">Skalerbart</span></li>
+        <li class="rv"><span>Laget fersk hver dag på vårt kjøkken i Oslo</span><span class="caps">Fresco</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- FOUNDERS -->
+  <section class="fnd">
+    <div class="wrap fnd__grid">
+      <div class="fnd__img arch-full rv-img"><img src="/img/founders.webp" alt="Grunnleggerne Alfonso og Haron" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Alfonso &amp; Haron</span>
+        <blockquote class="display d-m rv rv-d1">«Du kan ta isen ut av Italia, men du kan ikke ta <em>Italia ut av isen!</em>»</blockquote>
+        <p class="rv rv-d2">Det som startet som et vennskap over disken på La Dolce Vita, ble til en felles drøm. I 2012 åpnet de første butikken på Tjuvholmen med tre ansatte.</p>
+        <a class="btn btn--ghost rv rv-d3" href="/om-paradis">Vår historie <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FIND US -->
+  <section class="find" id="finn-oss">
+    <div class="wrap find__grid">
+      <div class="find__img round rv-img"><img src="/img/store.webp" alt="Interiør i en Paradis Gelateria-butikk med turkis disk" loading="lazy" /></div>
+      <div>
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Finn din nærmeste Paradis</span>
+        <h2 class="display d-m rv rv-d1">Her finner <em>du oss</em></h2>
+        <ul class="find__list">
+          {locations.map((l) => (
+            <li class="rv"><b class="display">{l.area}</b><span>{l.detail}</span><small>{l.note}</small></li>
+          ))}
+          <li class="rv find__more"><b class="display">+ 7 til</b><span>Butikker og kiosker over hele sentrum</span><small>Flere pop-up-butikker om sommeren</small></li>
+        </ul>
+        <a class="btn rv" href={links.map}>Se alle på kartet <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- INSTAGRAM -->
+  <section class="ig">
+    <div class="wrap ig__head">
+      <h2 class="display d-m">Følg oss på <em>Instagram</em></h2>
+      <a class="btn btn--dark" href={links.instagram}>@paradisgelateria <span class="arr">↗</span></a>
+    </div>
+    <div class="marquee">
+      <div class="marquee__track">
+        {[0, 1].map(() => ['scoop', 'pistacchio', 'cake-iskremkake', 'event-outdoor', 'amarena', 'gavekort', 'team', 'fragola', 'prod-tiramisu'].map((n) => (
+          <img src={`/img/${n}.webp`} alt="" decoding="async" />
+        )))}
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  /* HERO */
+  .hero { position: relative; min-height: max(100svh, 680px); color: var(--latte); overflow: hidden; background: var(--ink); }
+  .hero__media { position: absolute; inset: -8% 0; }
+  .hero__media img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 40%; }
+  .hero__shade { position: absolute; inset: 0; background:
+      linear-gradient(270deg, rgba(42,22,20,.78) 0%, rgba(42,22,20,.35) 45%, rgba(42,22,20,0) 70%),
+      linear-gradient(0deg, rgba(42,22,20,.55), rgba(42,22,20,0) 40%); }
+  .hero__inner { position: relative; min-height: max(100svh, 680px); display: flex; align-items: center; justify-content: flex-end; padding-top: 120px; padding-bottom: 19vw; }
+  .hero__copy { max-width: 560px; display: grid; gap: 24px; }
+  .hero__copy h1 { font-size: clamp(46px, 5.6vw, 88px); }
+  .hero__cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 6px; }
+  .hero__word {
+    position: absolute; left: 0; right: 0; bottom: 0; text-align: center; pointer-events: none;
+    font: 300 clamp(120px, 25.5vw, 480px)/.74 var(--f-display); letter-spacing: -.015em;
+    color: var(--latte); overflow: hidden; padding-top: .1em;
+  }
+  .hero__word span { display: inline-block; transform: translateY(.06em); animation: rise 1.6s .2s var(--ease-out) both; }
+  @keyframes rise { from { transform: translateY(70%); } }
+  @media (max-width: 760px) {
+    .hero__inner { align-items: flex-end; padding-bottom: 33vw; }
+    .hero__shade { background: linear-gradient(0deg, rgba(42,22,20,.85), rgba(42,22,20,.2) 75%); }
+  }
+
+  /* PHILOSOPHY */
+  .phil { background: var(--crema); padding: clamp(90px, 11vw, 160px) 0; overflow: hidden; }
+  .phil__grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
+  .phil__copy { display: grid; gap: 22px; justify-items: start; }
+  .phil__copy p { margin: 0; max-width: 46ch; }
+  .phil__copy .btn { margin-top: 12px; }
+  .phil__visual { position: relative; display: grid; place-items: center; }
+  .phil__visual img { position: relative; width: 100%; max-width: 640px; }
+  .phil__ring { position: absolute; z-index: 1; pointer-events: none; width: 84%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(1,110,108,.35); }
+  .phil__ring::after { content: ''; position: absolute; inset: -5%; border-radius: 50%; border: 1px dashed rgba(1,110,108,.25); animation: spin 60s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .phil__tag { position: absolute; z-index: 2; right: 4%; top: 8%; text-align: right; color: var(--teal-deep); line-height: 1.9; }
+  @media (max-width: 860px) { .phil__grid { grid-template-columns: 1fr; } }
+
+  /* UTVALG */
+  .utv { background: var(--teal); color: var(--ink); padding-bottom: clamp(80px, 9vw, 130px); overflow: hidden; }
+  .utv__dome { background: var(--latte); border-radius: 0 0 50% 50% / 0 0 100% 100%; width: 150%; margin-left: -25%; padding: clamp(90px, 10vw, 140px) 25% clamp(90px, 9vw, 130px); text-align: center; }
+  .utv__dome-inner { display: grid; gap: 18px; justify-items: center; color: var(--ink); }
+  .utv__dome-inner .caps { color: var(--teal-deep); }
+  .utv__dome-inner p { margin: 0; max-width: 36ch; font-size: 18px; }
+  .utv__cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(16px, 2.4vw, 34px); margin-top: clamp(-60px, -4vw, -30px); position: relative; }
+  .utv__card { display: grid; background: var(--latte); border-radius: 999px 999px 14px 14px; padding: 12px; transition: transform .7s var(--ease-out), box-shadow .7s; }
+  .utv__card:hover { transform: translateY(-10px); box-shadow: 0 30px 60px -30px rgba(42,22,20,.55); }
+  .utv__img { aspect-ratio: 3 / 3.6; }
+  .utv__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease-out); }
+  .utv__card:hover .utv__img img { transform: scale(1.06); }
+  .utv__label { display: grid; gap: 4px; text-align: center; padding: 22px 10px 16px; }
+  .utv__label .display { font-size: clamp(28px, 2.6vw, 40px); }
+  .utv__label small { font-size: 14px; opacity: .7; }
+  .utv__go { margin-top: 12px; color: var(--teal-deep); font-size: 11px; }
+  @media (max-width: 860px) { .utv__cards { grid-template-columns: 1fr; max-width: 420px; margin-inline: auto; } }
+
+  /* NUMBERS */
+  .nums { background: var(--latte); padding: clamp(70px, 8vw, 110px) 0; border-bottom: 1px solid rgba(42,22,20,.1); }
+  .nums__grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; }
+  .nums__grid div { display: grid; gap: 10px; border-left: 1px solid rgba(42,22,20,.18); padding-left: 22px; }
+  .nums__grid b { font-size: clamp(44px, 5vw, 80px); color: var(--teal-deep); }
+  .nums__grid span { font-size: 15px; max-width: 22ch; }
+  @media (max-width: 860px) { .nums__grid { grid-template-columns: 1fr 1fr; row-gap: 44px; } }
+
+  /* EVENTS */
+  .evt { background: var(--ink); color: var(--latte); position: relative; padding-bottom: clamp(90px, 10vw, 150px); }
+  .evt__photo { height: clamp(460px, 62vw, 820px); overflow: hidden; position: relative; }
+  .evt__photo img { width: 100%; height: 120%; object-fit: cover; object-position: center 30%; }
+  .evt__photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(42,22,20,.1), rgba(42,22,20,.25)); }
+  .evt__card-wrap { margin-top: clamp(-430px, -32vw, -260px); position: relative; display: grid; justify-items: center; }
+  .label-wrap { width: min(640px, 100%); }
+  .evt__title { margin: 18px 0 12px; font: 300 clamp(30px, 3.4vw, 48px)/1.02 var(--f-display); text-transform: uppercase; letter-spacing: -.01em; }
+  .evt__sub { font-size: 11px; opacity: .7; margin: 0; }
+  .label-card hr { border: 0; height: 1px; background: rgba(42,22,20,.25); margin: 26px auto; width: 70%; }
+  .label-card p { margin: 0 auto; max-width: 38ch; font-size: 15.5px; }
+  .evt__opts { list-style: none; margin: 26px 0 30px; padding: 0; text-align: left; }
+  .evt__opts a { display: flex; justify-content: space-between; align-items: baseline; gap: 14px; padding: 14px 4px; border-top: 1px solid rgba(42,22,20,.16); transition: padding .4s var(--ease-out), color .3s; }
+  .evt__opts li:last-child a { border-bottom: 1px solid rgba(42,22,20,.16); }
+  .evt__opts a:hover { padding-left: 14px; color: var(--teal-deep); }
+  .evt__opts span { font: 400 19px/1.2 var(--f-display); }
+  .evt__opts small { font-size: 13px; opacity: .65; white-space: nowrap; }
+  .evt__more { margin-top: clamp(90px, 10vw, 140px); text-align: center; }
+  .evt__more h3 { color: var(--latte); }
+  .evt__more h3 em { color: var(--teal); }
+  .evt__lines { list-style: none; padding: 0; margin: clamp(50px, 6vw, 80px) auto 0; max-width: 1100px; text-align: left; }
+  .evt__lines li { display: flex; justify-content: space-between; gap: 20px; padding: 22px 4px; border-bottom: 1px solid rgba(247,242,233,.22); font-size: clamp(16px, 1.3vw, 19px); }
+  .evt__lines .caps { color: var(--teal); font-size: 11px; white-space: nowrap; }
+
+  /* FOUNDERS */
+  .fnd { background: var(--latte); padding: clamp(90px, 11vw, 160px) 0; }
+  .fnd__grid { display: grid; grid-template-columns: .8fr 1fr; gap: clamp(30px, 7vw, 120px); align-items: center; }
+  .fnd__img { aspect-ratio: 4 / 5; }
+  .fnd__img img { width: 100%; height: 100%; object-fit: cover; }
+  .fnd blockquote { margin: 24px 0 26px; }
+  .fnd blockquote em { color: var(--teal-deep); }
+  .fnd p { max-width: 48ch; margin: 0 0 30px; }
+  @media (max-width: 860px) { .fnd__grid { grid-template-columns: 1fr; } .fnd__img { max-width: 420px; } }
+
+  /* FIND */
+  .find { background: var(--crema); padding: clamp(90px, 11vw, 150px) 0; scroll-margin-top: 40px; }
+  .find__grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(30px, 6vw, 100px); align-items: center; }
+  .find__img { aspect-ratio: 4 / 5; }
+  .find__img img { width: 100%; height: 100%; object-fit: cover; object-position: 65% center; }
+  .find h2 { margin: 20px 0 34px; }
+  .find__list { list-style: none; padding: 0; margin: 0 0 36px; }
+  .find__list li { display: grid; grid-template-columns: 1fr 1.2fr; gap: 2px 24px; padding: 20px 0; border-top: 1px solid rgba(42,22,20,.18); }
+  .find__list li:last-child { border-bottom: 1px solid rgba(42,22,20,.18); }
+  .find__list b { font-size: 28px; grid-row: span 2; }
+  .find__list small { opacity: .62; font-size: 14px; }
+  .find__more b { color: var(--teal-deep); }
+  @media (max-width: 860px) { .find__grid { grid-template-columns: 1fr; } .find__img { aspect-ratio: 4 / 3; } }
+
+  /* INSTAGRAM */
+  .ig { background: var(--latte); padding: clamp(80px, 9vw, 130px) 0; }
+  .ig__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: 46px; }
+  .ig__head em { color: var(--teal-deep); }
+  .ig .marquee__track img { width: clamp(220px, 22vw, 320px); aspect-ratio: 4 / 5; object-fit: cover; border-radius: 18px; }
+  .ig .marquee__track img:nth-child(even) { border-radius: 999px 999px 18px 18px; }
+</style>

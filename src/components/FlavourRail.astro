@@ -1,0 +1,111 @@
+---
+import { flavours } from '../data/site.js';
+const { title = 'Smaker du kommer <em>tilbake for</em>', eyebrow = 'Dagens gusti', cta = true } = Astro.props;
+---
+<section class="rail" data-rail style={`--fc:${flavours[0].color};--fi:${flavours[0].ink}`}>
+  <div class="rail__word" aria-hidden="true">gusti</div>
+  <div class="wrap rail__head">
+    <div>
+      <span class="eyebrow">{eyebrow}</span>
+      <h2 class="display d-l" set:html={title} />
+    </div>
+    <div class="rail__ctrl">
+      <p class="rail__now"><span class="caps">Nå</span> <span data-rail-name>{flavours[0].name}</span></p>
+      <button aria-label="Forrige smak" data-rail-prev>←</button>
+      <button aria-label="Neste smak" data-rail-next>→</button>
+    </div>
+  </div>
+  <ul class="rail__track" data-rail-track>
+    {flavours.map((f, i) => (
+      <li class="rail__item" data-color={f.color} data-ink={f.ink} data-name={f.name}>
+        <figure>
+          <div class="rail__img"><img src={`/img/${f.id}.webp`} alt={`${f.name} gelato`} loading={i < 4 ? 'eager' : 'lazy'} /></div>
+          <figcaption>
+            <span class="caps">{String(i + 1).padStart(2, '0')} · {f.type}</span>
+            <span class="rail__name">{f.name}</span>
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+  {cta && (
+    <div class="wrap rail__foot">
+      <a class="btn btn--dark" href="/gelato">Se alle smakene <span class="arr">→</span></a>
+      <span class="muted">Veganske og laktosefrie sorbetti · Uten svineprodukter</span>
+    </div>
+  )}
+</section>
+
+<style>
+  .rail {
+    position: relative; overflow: hidden;
+    background: var(--fc); color: var(--fi);
+    padding: clamp(90px, 11vw, 150px) 0 clamp(70px, 8vw, 110px);
+    transition: background-color .9s var(--ease-out), color .6s;
+  }
+  .rail__word {
+    position: absolute; right: -2vw; top: 2vw; pointer-events: none;
+    font: italic 300 clamp(180px, 30vw, 520px)/.8 var(--f-display);
+    letter-spacing: -.04em; opacity: .12;
+  }
+  .rail__head { position: relative; display: flex; justify-content: space-between; align-items: flex-end; gap: 30px; flex-wrap: wrap; }
+  .rail__head h2 { margin-top: 18px; max-width: 12ch; }
+  .rail__ctrl { display: flex; align-items: center; gap: 10px; }
+  .rail__now { margin: 0 18px 0 0; font: italic 300 24px/1 var(--f-display); display: flex; gap: 12px; align-items: baseline; }
+  .rail__ctrl button {
+    width: 58px; height: 58px; border-radius: 50%; box-shadow: inset 0 0 0 1px currentColor;
+    font-size: 20px; transition: background .3s, color .3s;
+  }
+  .rail__ctrl button:hover { background: var(--fi); color: var(--fc); }
+  .rail__track {
+    position: relative; list-style: none; margin: clamp(40px, 5vw, 70px) 0 0; padding: 0 var(--pad) 10px;
+    display: flex; gap: clamp(14px, 1.6vw, 24px);
+    overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none;
+    cursor: grab;
+  }
+  .rail__track::-webkit-scrollbar { display: none; }
+  .rail__track.is-drag { cursor: grabbing; scroll-snap-type: none; }
+  .rail__item { flex: 0 0 clamp(240px, 26vw, 380px); scroll-snap-align: start; }
+  .rail__item figure { margin: 0; }
+  .rail__img { aspect-ratio: 4 / 5; border-radius: 999px 999px 18px 18px; overflow: hidden; }
+  .rail__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); pointer-events: none; }
+  .rail__item:hover .rail__img img { transform: scale(1.06); }
+  .rail__item figcaption { display: grid; gap: 6px; padding: 18px 6px 0; }
+  .rail__item .caps { opacity: .65; font-size: 11px; }
+  .rail__name { font: 300 clamp(24px, 2.2vw, 32px)/1.1 var(--f-display); }
+  .rail__foot { display: flex; flex-wrap: wrap; align-items: center; gap: 18px 28px; margin-top: 46px; font-size: 15px; }
+  .rail[style*='#f7f2e9'] .btn--dark, .rail .btn--dark { --bg: var(--fi); --fg: var(--fc); }
+</style>
+
+<script>
+  document.querySelectorAll('[data-rail]').forEach((rail) => {
+    const track = rail.querySelector('[data-rail-track]');
+    const items = [...track.children];
+    const nameEl = rail.querySelector('[data-rail-name]');
+    let current = null;
+    const set = (li) => {
+      if (!li || li === current) return;
+      current = li;
+      rail.style.setProperty('--fc', li.dataset.color);
+      rail.style.setProperty('--fi', li.dataset.ink);
+      nameEl.textContent = li.dataset.name;
+    };
+    items.forEach((li) => li.addEventListener('mouseenter', () => set(li)));
+    const sync = () => {
+      const x = track.getBoundingClientRect().left + parseFloat(getComputedStyle(track).paddingLeft);
+      let best = items[0], d = Infinity;
+      items.forEach((li) => { const dd = Math.abs(li.getBoundingClientRect().left - x); if (dd < d) { d = dd; best = li; } });
+      set(best);
+    };
+    track.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+    const step = () => items[0].getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20);
+    rail.querySelector('[data-rail-next]').addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
+    rail.querySelector('[data-rail-prev]').addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
+    // drag to scroll (mouse)
+    let down = false, sx = 0, sl = 0, moved = false;
+    track.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = track.scrollLeft; track.classList.add('is-drag'); });
+    addEventListener('pointermove', (e) => { if (!down) return; const dx = e.clientX - sx; if (Math.abs(dx) > 4) moved = true; track.scrollLeft = sl - dx; });
+    addEventListener('pointerup', () => { if (!down) return; down = false; track.classList.remove('is-drag'); });
+    track.addEventListener('click', (e) => { if (moved) e.preventDefault(); }, true);
+  });
+</script>

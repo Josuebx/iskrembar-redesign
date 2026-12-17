@@ -1,0 +1,82 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { cakes, links } from '../data/site.js';
+---
+<Layout solid title="Kaker — Paradis Gelateria" description="Kaker og iskremkaker til bursdag, feiring og eventer. Laget for hånd i Oslo, klare for henting eller levering.">
+  <section class="phero phero--cream">
+    <div class="wrap phero__grid khero">
+      <div class="phero__copy">
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Kaker · Le torte</span>
+        <h1 class="display rv rv-d1">Kaker for øyeblikk som fortjener <em>noe ekstra</em></h1>
+        <p class="lede rv rv-d2">Bestill kaker til bursdag, feiring og eventer. Lages ferskt i Oslo, klare for henting eller levering.</p>
+        <div class="phero__cta rv rv-d3">
+          <a class="btn btn--dark" href={links.shop}>Bestill kake <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="#utvalg">Se utvalget</a>
+        </div>
+      </div>
+      <div class="khero__media rv">
+        <img src="/img/cake-iskremkake.webp" alt="Iskremkake dekorert med frukt, bær og gelato" fetchpriority="high" />
+        <div class="khero__ring" aria-hidden="true"></div>
+        <span class="phero__badge" style="left:6%;bottom:14%">Senza<br />conservanti</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--crema" id="utvalg" style="padding-top:20px">
+    <div class="wrap">
+      <ul class="cgrid">
+        {cakes.map((c, i) => (
+          <li class={`ccard rv ${i === 0 || i === 6 ? 'ccard--wide' : ''}`}>
+            <a href={c.href}>
+              <div class="ccard__img"><img src={`/img/${c.id}.webp`} alt={c.name} loading="lazy" /></div>
+              <div class="ccard__txt">
+                <span class="caps">{String(i + 1).padStart(2, '0')}</span>
+                <h2>{c.name}</h2>
+                <span class="ccard__go caps">Bestill →</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="sec sec--ink on-dark">
+    <div class="wrap split">
+      <div class="split__img round rv-img"><img src="/img/cake-hero.webp" alt="Utvalg av kaker fra Paradis" loading="lazy" style="object-position:center" /></div>
+      <div class="split__copy">
+        <span class="eyebrow rv">Fatto a mano</span>
+        <h2 class="display d-m rv rv-d1">Laget for hånd, <em>uten snarveier</em></h2>
+        <p class="rv rv-d2">Kakene fra Paradis Gelateria er laget for hånd med ingredienser av høy kvalitet og inneholder ingen konserveringsmidler. Flere av kakene våre er glutenfrie.</p>
+        <a class="btn rv rv-d3" href={links.shop}>Til nettbutikken <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .khero { align-items: center; }
+  .khero__media { position: relative; display: grid; place-items: center; }
+  .khero__media img { position: relative; width: 100%; max-width: 620px; }
+  .khero__ring { position: absolute; width: 88%; aspect-ratio: 1; border-radius: 50%; border: 1px solid rgba(1,110,108,.4); pointer-events: none; }
+  .khero__ring::after { content: ''; position: absolute; inset: 5%; border-radius: 50%; border: 1px dashed rgba(1,110,108,.3); animation: spin 70s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .cgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 2vw, 28px); }
+  .ccard--wide { grid-column: span 2; }
+  .ccard a { display: grid; height: 100%; background: var(--crema); border: 1px solid rgba(42,22,20,.14); border-radius: 24px; overflow: hidden; transition: border-color .4s, transform .7s var(--ease-out); }
+  .ccard a:hover { border-color: var(--teal-deep); transform: translateY(-6px); }
+  .ccard__img { aspect-ratio: 1; overflow: hidden; }
+  .ccard--wide .ccard__img { aspect-ratio: 2 / 1; }
+  .ccard__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease-out); }
+  .ccard--wide .ccard__img img { object-fit: contain; }
+  .ccard a:hover .ccard__img img { transform: scale(1.05); }
+  .ccard__txt { display: grid; grid-template-columns: auto 1fr auto; align-items: baseline; gap: 16px; padding: 20px 24px 24px; border-top: 1px solid rgba(42,22,20,.12); }
+  .ccard__txt .caps { font-size: 11px; color: var(--teal-deep); }
+  .ccard h2 { margin: 0; font: 300 clamp(22px, 2vw, 30px)/1.1 var(--f-display); }
+  .ccard__go { opacity: 0; transform: translateX(-8px); transition: .5s var(--ease-out); }
+  .ccard a:hover .ccard__go { opacity: 1; transform: none; }
+  @media (max-width: 860px) { .cgrid { grid-template-columns: 1fr 1fr; } .ccard--wide { grid-column: span 2; } }
+  @media (max-width: 560px) { .cgrid { grid-template-columns: 1fr; } .ccard--wide { grid-column: auto; } .ccard--wide .ccard__img { aspect-ratio: 1; } }
+</style>

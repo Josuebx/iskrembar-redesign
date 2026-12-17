@@ -1,0 +1,99 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/pages.css';
+import { links } from '../data/site.js';
+---
+<Layout title="Til ditt event — Paradis Gelateria" description="Gelato til arrangementer, møter og feiringer i Oslo. Lei vår isbar eller få gelato og kaker levert.">
+  <section class="ehero on-dark">
+    <div class="ehero__img"><img data-px=".1" src="/img/event-outdoor.webp" alt="Paradis serverer gelato ved et utendørsarrangement" fetchpriority="high" /></div>
+    <div class="wrap ehero__inner">
+      <span class="eyebrow rv">Til ditt event · Feste &amp; catering</span>
+      <h1 class="display rv rv-d1">Gelato til arrangementer, møter og <em>feiringer</em> i Oslo</h1>
+      <div class="ehero__row rv rv-d2">
+        <p class="lede">Enten det er en liten feiring eller et større arrangement, leverer vi gelato der du er, tilpasset dine gjester.</p>
+        <a class="btn" href={links.eventRequest}>Send forespørsel <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--latte">
+    <div class="wrap">
+      <div class="why">
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Hvorfor velge Paradis?</span>
+        <h2 class="display d-l rv rv-d1">Over 5 millioner kuler servert. <em>Vi kan gelato.</em></h2>
+      </div>
+      <ul class="points">
+        <li class="rv"><h3>Oslos eldste gelateria</h3><p>Italienske røtter og over 14 års erfaring fra bryllup, firmafester og private feiringer.</p></li>
+        <li class="rv rv-d1"><h3>Fersk hver dag</h3><p>Gelatoen lages fersk hver dag i vårt kjøkken i Oslo, med italiensk håndverk og råvarer vi er stolte av.</p></li>
+        <li class="rv rv-d2"><h3>Fra kontoret til 1 500 gjester</h3><p>Vi leverer like godt til små kontorer som til arrangementer med over 1 500 gjester, alltid med fokus på kvalitet og opplevelse.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="isbar on-dark">
+    <div class="wrap split">
+      <div class="isbar__img arch-full rv-img"><img src="/img/cart-portrait.webp" alt="Paradis isbar med ansatt som serverer gelato" loading="lazy" /></div>
+      <div class="label-wrap rv">
+        <div class="label-card">
+          <div class="label-card__inner">
+            <span class="caps" style="color:var(--teal-deep)">Premium innslag</span>
+            <h2 class="isbar__title">Lei vår isbar</h2>
+            <p class="caps isbar__sub">Bryllup · Firmafest · 100+ gjester</p>
+            <hr />
+            <p>En isbar fra Paradis løfter ethvert arrangement. Vi setter opp en elegant bar med dedikert ansatt som serverer fersk gelato direkte til gjestene dine.</p>
+            <p style="margin-top:14px">Vi tar oss av alt fra oppsett til servering, så du kan nyte arrangementet.</p>
+            <a class="btn btn--dark" href={links.isbarRequest} style="margin-top:30px">Send forespørsel <span class="arr">→</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--crema">
+    <div class="wrap split split--rev">
+      <div class="split__img round rv-img"><img src="/img/team.webp" alt="To Paradis-ansatte bak disken" loading="lazy" /></div>
+      <div class="split__copy">
+        <span class="eyebrow rv" style="color:var(--teal-deep)">Levering</span>
+        <h2 class="display d-m rv rv-d1">Gelato og kaker, <em>rett til døren</em></h2>
+        <p class="rv rv-d2">Vi leverer gelato og kaker direkte til kontor, møter og mindre arrangementer i Oslo.</p>
+        <p class="rv rv-d2">Perfekt når du vil gjøre litt ekstra for gjestene eller teamet, uten å tenke på servering.</p>
+        <a class="btn btn--dark rv rv-d3" href={links.eventRequest}>Send forespørsel <span class="arr">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec--teal">
+    <div class="wrap split">
+      <div class="split__copy">
+        <span class="caps">Regalo</span>
+        <h2 class="display d-m">Gi bort en liten bit av <em>Paradis</em></h2>
+        <p>Digitalt gavekort med valgfri sum — perfekt til kolleger, kunder og alle som fortjener noe søtt.</p>
+        <a class="btn btn--dark" href={links.gavekort}>Kjøp gavekort <span class="arr">↗</span></a>
+      </div>
+      <div class="split__img arch-full rv-img" style="max-width:460px;justify-self:end"><img src="/img/gavekort.webp" alt="Hender som holder gelato under Paradis-skiltet" loading="lazy" /></div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .ehero { position: relative; min-height: max(100svh, 700px); color: var(--latte); background: var(--ink); overflow: hidden; display: flex; align-items: flex-end; }
+  .ehero__img { position: absolute; inset: -8% 0; }
+  .ehero__img img { width: 100%; height: 100%; object-fit: cover; }
+  .ehero::after { content: ''; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(42,22,20,.92) 8%, rgba(42,22,20,.35) 55%, rgba(42,22,20,.2)); }
+  .ehero__inner { position: relative; z-index: 1; padding-bottom: clamp(50px, 6vw, 90px); display: grid; gap: 26px; }
+  .ehero h1 { font-size: clamp(46px, 7vw, 116px); max-width: 15ch; }
+  .ehero h1 em { color: var(--teal); }
+  .ehero__row { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; border-top: 1px solid rgba(247,242,233,.3); padding-top: 26px; }
+  .ehero__row p { margin: 0; }
+  .why { display: grid; gap: 22px; margin-bottom: clamp(50px, 6vw, 80px); max-width: 1000px; }
+  .why em { color: var(--teal-deep); }
+  .isbar { background: var(--ink); padding: clamp(90px, 10vw, 150px) 0; }
+  .isbar__img { aspect-ratio: 4 / 5.2; }
+  .isbar__img img { width: 100%; height: 100%; object-fit: cover; }
+  .isbar__title { margin: 18px 0 10px; font: 300 clamp(36px, 4vw, 60px)/1 var(--f-display); text-transform: uppercase; }
+  .isbar__sub { font-size: 11px; opacity: .7; margin: 0; }
+  .isbar hr { border: 0; height: 1px; background: rgba(42,22,20,.25); margin: 26px auto; width: 70%; }
+  .isbar p { margin: 0 auto; max-width: 40ch; font-size: 15.5px; }
+  .isbar .label-wrap { margin-top: 50px; }
+  .sec--teal .split__copy h2 em { color: inherit; }
+</style>
